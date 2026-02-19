@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 DarkEclipse AI | Premium Cyber Intelligence Terminal - XJUNIOR542</title>
+    <link rel="stylesheet" href="shared-styles.css">
+    <style>
+        /* ─── AI Workspace Layout ─── */
+        .ai-workspace {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ─── Sidebar ─── */
+        .sidebar {
+            width: 300px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-header {
+            padding: 28px 22px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .sidebar-brand .logo {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--neon-primary), var(--neon-secondary));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4); }
+            50% { box-shadow: 0 12px 35px rgba(139, 92, 246, 0.6); }
+        }
+
+        .sidebar-brand .title {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .new-chat-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 16px;
+            border: 1px dashed rgba(139, 92, 246, 0.5);
+            background: rgba(139, 92, 246, 0.12);
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .new-chat-btn:hover {
+            background: rgba(139, 92, 246, 0.2);
+            border-style: solid;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 18px;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--neon-primary), var(--neon-secondary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-item:hover {
+            background: rgba(139, 92, 246, 0.1);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));
+            color: white;
+            border: 1px solid rgba(139, 92, 246, 0.35);
+        }
+
+        .nav-item.active::before {
+            opacity: 1;
+        }
+
+        .nav-item .icon {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item:hover .icon {
+            transform: scale(1.15);
+        }
+
+        .sidebar-footer {
+            padding: 22px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .owner-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            border-radius: 16px;
+            background: rgba(139, 92, 246, 0.12);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .owner-card:hover {
+            background: rgba(139, 92, 246, 0.18);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.25);
+        }
+
+        .owner-card .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-primary), var(--neon-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            animation: avatarGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes avatarGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(139, 92, 246, 0.4); }
+            50% { box-shadow: 0 0 25px rgba(139, 92, 246, 0.6); }
+        }
+
+        .owner-card .info {
+            flex: 1;
+        }
+
+        .owner-card .name {
+            font-size: 14px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .owner-card .role {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ─── Main Chat Area ─── */
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 28px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .chat-header-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            background: rgba(139, 92, 246, 0.2);
+        }
+
+        .chat-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .chat-title .ai-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--neon-accent), var(--neon-cyan));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            animation: aiPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes aiPulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 35px rgba(59, 130, 246, 0.8); }
+        }
+
+        .chat-title .text {
+            font-weight: 800;
+            font-size: 17px;
+        }
+
+        .chat-title .status {
+            font-size: 12px;
+            color: var(--neon-green);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chat-title .status::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            animation: statusPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes statusPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(0.8); }
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(236, 72, 153, 0.3));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.35);
+        }
+
+        .action-btn:hover::before {
+            opacity: 1;
+        }
+
+        .action-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ─── Chat Messages ─── */
+        .chat-messages {
+            flex: 1;
+            padding: 28px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 50px 25px;
+        }
+
+        .welcome-message .icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, var(--neon-primary), var(--neon-secondary));
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            box-shadow: 0 15px 50px rgba(139, 92, 246, 0.5);
+            animation: welcomeFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes welcomeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .welcome-message h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .welcome-message p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 16px;
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 18px 24px;
+            border-radius: 24px;
+            font-size: 15px;
+            line-height: 1.7;
+            animation: messageSlide 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(15px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--neon-accent), #6366f1);
+            border-bottom-right-radius: 8px;
+            box-shadow: 0 6px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .message.bot {
+            align-self: flex-start;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-bottom-left-radius: 8px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .message.user .message-header {
+            color: rgba(255, 255, 255, 0.85);
+            justify-content: flex-end;
+        }
+
+        .message.bot .message-header {
+            color: var(--neon-primary);
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .message:hover .message-actions {
+            opacity: 1;
+        }
+
+        .msg-action-btn {
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .msg-action-btn:hover {
+            background: rgba(139, 92, 246, 0.35);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ─── Typing Indicator ─── */
+        .typing-indicator {
+            align-self: flex-start;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            border-bottom-left-radius: 8px;
+            padding: 22px 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .typing-indicator span {
+            width: 12px;
+            height: 12px;
+            background: var(--neon-primary);
+            border-radius: 50%;
+            animation: typingBounce 1.6s infinite ease-in-out both;
+            box-shadow: 0 0 10px var(--neon-primary);
+        }
+
+        .typing-indicator span:nth-child(1) { animation-delay: -0.4s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.2s; }
+
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ─── AI Thinking Overlay ─── */
+        .thinking-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .thinking-overlay.active {
+            display: flex;
+        }
+
+        .thinking-spinner {
+            width: 70px;
+            height: 70px;
+            border: 3px solid rgba(139, 92, 246, 0.2);
+            border-top-color: var(--neon-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .thinking-text {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+        }
+
+        /* ─── Input Area ─── */
+        .chat-input-area {
+            padding: 22px 28px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .input-container {
+            display: flex;
+            gap: 14px;
+            align-items: flex-end;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .chat-input {
+            width: 100%;
+            padding: 18px 24px;
+            padding-right: 60px;
+            border-radius: 22px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.35);
+            color: white;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s ease;
+            resize: none;
+            min-height: 60px;
+            max-height: 160px;
+            font-family: inherit;
+        }
+
+        .chat-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .chat-input:focus {
+            border-color: var(--neon-primary);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .input-actions {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .input-action-btn:hover {
+            background: rgba(139, 92, 246, 0.35);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .send-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, var(--neon-primary), var(--neon-secondary));
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 22px;
+            box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .send-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .send-btn:hover::before {
+            transform: translateX(100%);
+        }
+
+        .send-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 35px rgba(139, 92, 246, 0.7);
+        }
+
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ─── Suggestion Chips ─── */
+        .suggestion-chips {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .suggestion-chip {
+            padding: 12px 18px;
+            border-radius: 25px;
+            background: rgba(139, 92, 246, 0.12);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .suggestion-chip:hover {
+            background: rgba(139, 92, 246, 0.22);
+            border-color: rgba(139, 92, 246, 0.45);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+        }
+
+        /* ─── Clear Chat Modal ─── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--glass-bg-strong);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 35px;
+            max-width: 400px;
+            text-align: center;
+            animation: modalSlideIn 0.4s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .modal-text {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 14px 28px;
+            border-radius: 16px;
+            border: none;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn.cancel {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .modal-btn.cancel:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-btn.confirm {
+            background: linear-gradient(135deg, var(--neon-red), #dc2626);
+            color: white;
+        }
+
+        .modal-btn.confirm:hover {
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -300px;
+                height: 100vh;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .message {
+                max-width: 92%;
+            }
+
+            .chat-messages {
+                padding: 20px;
+            }
+
+            .welcome-message h2 {
+                font-size: 26px;
+            }
+        }
+
+        /* ─── Owner Badge in Sidebar ─── */
+        .owner-badge-sidebar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            font-size: 11px;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 12px;
+            animation: badgeGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes badgeGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(139, 92, 246, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(139, 92, 246, 0.5); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cyber Grid Background -->
+    <div class="cyber-grid"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Clear Chat Modal -->
+    <div class="modal-overlay" id="clearModal">
+        <div class="modal">
+            <div class="modal-icon">🗑️</div>
+            <h3 class="modal-title gradient-text">Clear Conversation?</h3>
+            <p class="modal-text">This will permanently delete all messages in this chat. This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="modal-btn cancel" onclick="closeClearModal()">Cancel</button>
+                <button class="modal-btn confirm" onclick="confirmClearChat()">Clear Chat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Workspace -->
+    <div class="ai-workspace">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <div class="logo">🔥</div>
+                    <div class="title gradient-text">DARKECLIPSE</div>
+                </div>
+                <button class="new-chat-btn" onclick="showClearModal()">
+                    <span>+</span>
+                    <span>New Chat</span>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-item active" onclick="goHome()">
+                    <span class="icon">🏠</span>
+                    <span>Home Hub</span>
+                </div>
+                <div class="nav-item" onclick="goTikTok()">
+                    <span class="icon">🎵</span>
+                    <span>TikTok Downloader</span>
+                </div>
+                <div class="nav-item" onclick="goInstagram()">
+                    <span class="icon">📸</span>
+                    <span>Instagram Downloader</span>
+                </div>
+                <div class="nav-item" onclick="goYouTube()">
+                    <span class="icon">▶️</span>
+                    <span>YouTube Downloader</span>
+                </div>
+                <div class="nav-item" onclick="goFacebook()">
+                    <span class="icon">📘</span>
+                    <span>Facebook Downloader</span>
+                </div>
+                <div class="nav-item" onclick="goDalle()">
+                    <span class="icon">🎨</span>
+                    <span>DALL·E 3 XL</span>
+                </div>
+                <div class="nav-item" onclick="goFlux()">
+                    <span class="icon">🔥</span>
+                    <span>Flux 1 Schnell</span>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="owner-card">
+                    <div class="avatar">👑</div>
+                    <div class="info">
+                        <div class="name">XJUNIOR542</div>
+                        <div class="role">Creator & Owner</div>
+                    </div>
+                </div>
+                <div class="owner-badge-sidebar">👑 Developed & Owned by XJUNIOR542</div>
+            </div>
+        </aside>
+
+        <!-- Chat Area -->
+        <main class="chat-area">
+            <!-- Thinking Overlay -->
+            <div class="thinking-overlay" id="thinkingOverlay">
+                <div class="thinking-spinner"></div>
+                <div class="thinking-text">AI is processing...</div>
+            </div>
+
+            <!-- Chat Header -->
+            <header class="chat-header">
+                <div class="chat-header-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                    <div class="chat-title">
+                        <div class="ai-icon">🤖</div>
+                        <div>
+                            <div class="text">DarkEclipse AI</div>
+                            <div class="status">Online</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button class="action-btn" onclick="showClearModal()" title="Clear Chat">
+                        <span>🗑️</span>
+                    </button>
+                    <button class="action-btn" onclick="saveChat()" title="Save Chat">
+                        <span>💾</span>
+                    </button>
+                    <button class="action-btn" onclick="goHome()" title="Back to Hub">
+                        <span>⬅</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <div class="icon">🤖</div>
+                    <h2 class="gradient-text">Welcome to DarkEclipse AI</h2>
+                    <p>Your intelligent assistant powered by advanced AI. Ask me anything - from coding help to creative writing!</p>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input-area">
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <textarea 
+                            class="chat-input" 
+                            id="messageInput" 
+                            placeholder="Ask anything..."
+                            rows="1"
+                            onkeypress="handleKeyPress(event)"
+                        ></textarea>
+                        <div class="input-actions">
+                            <button class="input-action-btn" onclick="startVoice()" title="Voice Input">🎤</button>
+                        </div>
+                    </div>
+                    <button class="send-btn" onclick="sendMessage()">➤</button>
+                </div>
+                <div class="suggestion-chips">
+                    <div class="suggestion-chip" onclick="setMessage('Explain quantum computing in simple terms')">🧪 Quantum Computing</div>
+                    <div class="suggestion-chip" onclick="setMessage('Write a Python script for web scraping')">🐍 Python Script</div>
+                    <div class="suggestion-chip" onclick="setMessage('Help me with my math homework')">📚 Homework Help</div>
+                    <div class="suggestion-chip" onclick="setMessage('Generate creative story ideas')">✨ Creative Ideas</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // ─── Generate Particles ───
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // ─── Toast Notification ───
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = { success: '✅', error: '❌', info: 'ℹ️', warning: '⚠️' };
+            toast.innerHTML = `<span>${icons[type]}</span><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('hide');
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        // ─── Sidebar Toggle ───
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // ─── Navigation ───
+        function goHome() {
+            window.location.href = 'page.html';
+        }
+
+        function goTikTok() {
+            window.location.href = 'tiktok.html';
+        }
+
+        function goInstagram() {
+            window.location.href = 'instagram.html';
+        }
+
+        function goYouTube() {
+            window.location.href = 'youtube.html';
+        }
+
+        function goFacebook() {
+            window.location.href = 'facebook.html';
+        }
+
+        function goDalle() {
+            window.location.href = 'dalle.html';
+        }
+
+        function goFlux() {
+            window.location.href = 'flux.html';
+        }
+
+        // ─── Clear Chat Modal ───
+        function showClearModal() {
+            document.getElementById('clearModal').classList.add('active');
+        }
+
+        function closeClearModal() {
+            document.getElementById('clearModal').classList.remove('active');
+        }
+
+        function confirmClearChat() {
+            chatMessages.innerHTML = `
+                <div class="welcome-message">
+                    <div class="icon">🤖</div>
+                    <h2 class="gradient-text">Welcome to DarkEclipse AI</h2>
+                    <p>Your intelligent assistant powered by advanced AI. Ask me anything - from coding help to creative writing!</p>
+                </div>
+            `;
+            closeClearModal();
+            showToast('Chat cleared successfully', 'success');
+        }
+
+        // ─── Chat Functions ───
+        const chatMessages = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        const thinkingOverlay = document.getElementById('thinkingOverlay');
+        let isTyping = false;
+
+        function setMessage(text) {
+            messageInput.value = text;
+            messageInput.focus();
+            messageInput.style.height = 'auto';
+            messageInput.style.height = messageInput.scrollHeight + 'px';
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        }
+
+        // Auto-resize textarea
+        messageInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 160) + 'px';
+        });
+
+        function addMessage(text, type) {
+            // Remove welcome message if exists
+            const welcome = chatMessages.querySelector('.welcome-message');
+            if (welcome) welcome.remove();
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            
+            const header = document.createElement('div');
+            header.className = 'message-header';
+            header.textContent = type === 'user' ? 'You' : 'DarkEclipse AI';
+            
+            const content = document.createElement('div');
+            content.textContent = text;
+            
+            const actions = document.createElement('div');
+            actions.className = 'message-actions';
+            actions.innerHTML = `
+                <button class="msg-action-btn" onclick="copyMessage(this)">📋 Copy</button>
+            `;
+            
+            messageDiv.appendChild(header);
+            messageDiv.appendChild(content);
+            if (type === 'bot') messageDiv.appendChild(actions);
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTyping() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = '<span></span><span></span><span></span>';
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return typingDiv;
+        }
+
+        async function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message || isTyping) return;
+
+            addMessage(message, 'user');
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+            isTyping = true;
+
+            // Show thinking overlay
+            thinkingOverlay.classList.add('active');
+
+            const typing = showTyping();
+
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+
+                const data = await res.json();
+                
+                // Hide thinking overlay
+                thinkingOverlay.classList.remove('active');
+                typing.remove();
+                
+                if (data && data.text) {
+                    addMessage(data.text, 'bot');
+                } else if (data && data.result) {
+                    addMessage(data.result, 'bot');
+                } else {
+                    addMessage('I apologize, but I could not process your request at this moment. Please try again.', 'bot');
+                }
+            } catch (error) {
+                thinkingOverlay.classList.remove('active');
+                typing.remove();
+                addMessage('Connection error. Please check your internet connection and try again.', 'bot');
+                showToast('Connection failed', 'error');
+            }
+
+            isTyping = false;
+        }
+
+        function copyMessage(btn) {
+            const message = btn.closest('.message').querySelector('div:nth-child(2)').textContent;
+            navigator.clipboard.writeText(message);
+            showToast('Message copied to clipboard!', 'success');
+        }
+
+        function saveChat() {
+            const messages = [];
+            chatMessages.querySelectorAll('.message').forEach(msg => {
+                const type = msg.classList.contains('user') ? 'You' : 'AI';
+                const text = msg.querySelector('div:nth-child(2)').textContent;
+                messages.push(`${type}: ${text}`);
+            });
+            
+            if (messages.length === 0) {
+                showToast('No messages to save', 'error');
+                return;
+            }
+            
+            const blob = new Blob([messages.join('\n\n')], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `DarkEclipse_AI_Chat_${new Date().toISOString().slice(0,10)}.txt`;
+            a.click();
+            showToast('Chat saved successfully!', 'success');
+        }
+
+        // ─── Voice Recognition ───
+        let recognition;
+        if (window.SpeechRecognition || window.webkitSpeechRecognition) {
+            recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                messageInput.value = transcript;
+                messageInput.style.height = 'auto';
+                messageInput.style.height = messageInput.scrollHeight + 'px';
+                sendMessage();
+            };
+
+            recognition.onerror = () => {
+                showToast('Voice recognition failed', 'error');
+            };
+        }
+
+        function startVoice() {
+            if (recognition) {
+                recognition.start();
+                showToast('Listening... Speak now', 'info');
+            } else {
+                showToast('Voice recognition not supported in your browser', 'error');
+            }
+        }
+
+        // ─── Keyboard Shortcuts ───
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeClearModal();
+            }
+        });
+
+        // ─── Initialize ───
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            messageInput.focus();
+        });
+    </script>
+</body>
+</html>

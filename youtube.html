@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>▶️ YouTube Downloader | DARKECLIPSE Ultra Elite - XJUNIOR542</title>
+    <link rel="stylesheet" href="shared-styles.css">
+    <style>
+        /* ─── YouTube Page Styles ─── */
+        .page-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cyber-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 22px 28px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 10;
+        }
+
+        .cyber-header .back-btn {
+            position: absolute;
+            left: 20px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 20px;
+            color: white;
+            overflow: hidden;
+        }
+
+        .cyber-header .back-btn:hover {
+            background: rgba(255, 0, 0, 0.2);
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
+            transform: translateX(-4px);
+        }
+
+        .cyber-header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: 1px;
+        }
+
+        .cyber-header h1 .icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.4);
+            animation: iconPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { box-shadow: 0 8px 25px rgba(255, 0, 0, 0.4); }
+            50% { box-shadow: 0 12px 35px rgba(255, 0, 0, 0.6); }
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .input-section {
+            width: 100%;
+            max-width: 700px;
+            margin-bottom: 35px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .url-input {
+            width: 100%;
+            padding: 20px 28px;
+            padding-left: 60px;
+            border-radius: 22px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.35);
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .url-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .url-input:focus {
+            border-color: #ff0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.35);
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 22px;
+            opacity: 0.6;
+        }
+
+        .download-btn-main {
+            width: 100%;
+            padding: 20px;
+            border-radius: 22px;
+            border: none;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 6px 25px rgba(255, 0, 0, 0.45);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .download-btn-main:hover::before {
+            left: 100%;
+        }
+
+        .download-btn-main:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 35px rgba(255, 0, 0, 0.65);
+        }
+
+        .download-btn-main:active {
+            transform: scale(0.97);
+        }
+
+        .download-btn-main.loading {
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .download-btn-main .spinner {
+            display: none;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .download-btn-main.loading .spinner {
+            display: block;
+        }
+
+        .download-btn-main.loading .text {
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ─── Result Card ─── */
+        .result-card {
+            width: 100%;
+            max-width: 750px;
+            display: none;
+            overflow: hidden;
+        }
+
+        .result-card.visible {
+            display: block;
+            animation: cardSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes cardSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ─── Channel Section ─── */
+        .channel-section {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 22px;
+            margin-bottom: 22px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+        }
+
+        .channel-avatar {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            padding: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .channel-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--bg-dark);
+        }
+
+        .channel-avatar .fallback {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .channel-info {
+            flex: 1;
+        }
+
+        .channel-name {
+            font-size: 17px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .channel-handle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .subscriber-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 25px;
+            background: rgba(255, 0, 0, 0.15);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            font-size: 14px;
+            font-weight: 700;
+            color: #ff6b6b;
+            animation: badgeGlow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes badgeGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.25); }
+            50% { box-shadow: 0 0 30px rgba(255, 0, 0, 0.45); }
+        }
+
+        /* ─── Video Info Section ─── */
+        .video-section {
+            margin-bottom: 28px;
+        }
+
+        .video-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .video-meta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .meta-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border);
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .meta-badge:hover {
+            background: rgba(255, 0, 0, 0.12);
+            border-color: rgba(255, 0, 0, 0.35);
+            transform: translateY(-3px);
+        }
+
+        /* ─── Description ─── */
+        .description-section {
+            margin-bottom: 28px;
+        }
+
+        .description-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .description-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.85);
+            max-height: 110px;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .description-text.expanded {
+            max-height: none;
+        }
+
+        .description-toggle {
+            margin-top: 12px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid rgba(255, 0, 0, 0.35);
+            color: #ff6b6b;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .description-toggle:hover {
+            background: rgba(255, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ─── Download Section ─── */
+        .download-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .download-option {
+            padding: 24px;
+            border-radius: 18px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .download-option:hover::before {
+            left: 100%;
+        }
+
+        .download-option .icon {
+            font-size: 36px;
+        }
+
+        .download-option .format {
+            font-size: 13px;
+            opacity: 0.85;
+            font-weight: 600;
+        }
+
+        .download-option.video {
+            background: linear-gradient(135deg, var(--neon-accent), #6366f1);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
+        }
+
+        .download-option.video:hover {
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.65);
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        .download-option.audio {
+            background: linear-gradient(135deg, var(--neon-green), #16a34a);
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45);
+        }
+
+        .download-option.audio:hover {
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.65);
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        /* ─── Skeleton Loading ─── */
+        .skeleton-card {
+            width: 100%;
+            max-width: 750px;
+            display: none;
+        }
+
+        .skeleton-card.visible {
+            display: block;
+        }
+
+        .skeleton-channel {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 22px;
+            padding: 22px;
+            border-radius: 18px;
+        }
+
+        .skeleton-avatar {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+        }
+
+        .skeleton-info {
+            flex: 1;
+        }
+
+        .skeleton-line {
+            height: 18px;
+            border-radius: 9px;
+            margin-bottom: 12px;
+        }
+
+        .skeleton-line.short {
+            width: 60%;
+        }
+
+        .skeleton-title {
+            height: 32px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .skeleton-badges {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .skeleton-badge {
+            height: 40px;
+            border-radius: 25px;
+            width: 110px;
+        }
+
+        .skeleton-description {
+            height: 90px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+        }
+
+        .skeleton-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .skeleton-button {
+            height: 110px;
+            border-radius: 18px;
+        }
+
+        /* ─── Owner Footer ─── */
+        .owner-footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .owner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.15), rgba(204, 0, 0, 0.15));
+            border: 1px solid rgba(255, 0, 0, 0.35);
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: ownerGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes ownerGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.25); }
+            50% { box-shadow: 0 0 40px rgba(255, 0, 0, 0.45); }
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 600px) {
+            .download-section {
+                grid-template-columns: 1fr;
+            }
+
+            .channel-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .video-meta {
+                justify-content: center;
+            }
+
+            .skeleton-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .cyber-header h1 {
+                font-size: 20px;
+            }
+
+            .cyber-header h1 .icon {
+                width: 38px;
+                height: 38px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Cyber Grid Background -->
+    <div class="cyber-grid"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Noise Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="page-container">
+        <!-- Header -->
+        <header class="cyber-header">
+            <button class="back-btn" onclick="goHome()">⬅</button>
+            <h1>
+                <span class="icon">▶️</span>
+                <span class="gradient-text">YouTube Downloader</span>
+            </h1>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <span class="input-icon">🔗</span>
+                    <input 
+                        type="text" 
+                        class="url-input" 
+                        id="urlInput" 
+                        placeholder="Paste YouTube video link..."
+                    >
+                </div>
+                <button class="download-btn-main" id="downloadBtn" onclick="downloadVideo()">
+                    <span class="spinner"></span>
+                    <span class="text">🚀 Fetch Video</span>
+                </button>
+            </div>
+
+            <!-- Skeleton Loading -->
+            <div class="skeleton-card glass-card" id="skeletonCard">
+                <div class="skeleton-channel">
+                    <div class="skeleton skeleton-avatar"></div>
+                    <div class="skeleton-info">
+                        <div class="skeleton skeleton-line"></div>
+                        <div class="skeleton skeleton-line short"></div>
+                    </div>
+                </div>
+                <div class="skeleton skeleton-title"></div>
+                <div class="skeleton-badges">
+                    <div class="skeleton skeleton-badge"></div>
+                    <div class="skeleton skeleton-badge"></div>
+                    <div class="skeleton skeleton-badge"></div>
+                </div>
+                <div class="skeleton skeleton-description"></div>
+                <div class="skeleton-buttons">
+                    <div class="skeleton skeleton-button"></div>
+                    <div class="skeleton skeleton-button"></div>
+                </div>
+            </div>
+
+            <!-- Result Card -->
+            <div class="result-card glass-card" id="resultCard">
+                <!-- Channel Section -->
+                <div class="channel-section">
+                    <div class="channel-avatar">
+                        <div class="fallback">📺</div>
+                    </div>
+                    <div class="channel-info">
+                        <div class="channel-name" id="channelName">Channel Name</div>
+                        <div class="channel-handle" id="channelHandle">@channel</div>
+                    </div>
+                    <div class="subscriber-badge">
+                        <span>👥</span>
+                        <span id="subscriberCount">0 subscribers</span>
+                    </div>
+                </div>
+
+                <!-- Video Section -->
+                <div class="video-section">
+                    <h3 class="video-title gradient-text" id="videoTitle">Video Title</h3>
+                    
+                    <div class="video-meta">
+                        <div class="meta-badge">
+                            <span>🎥</span>
+                            <span id="videoQuality">1080p</span>
+                        </div>
+                        <div class="meta-badge">
+                            <span>⏱️</span>
+                            <span id="videoDuration">00:00</span>
+                        </div>
+                        <div class="meta-badge">
+                            <span>📦</span>
+                            <span id="fileSize">0 MB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description Section -->
+                <div class="description-section">
+                    <div class="description-label">Description</div>
+                    <div class="description-text" id="descriptionText">No description available</div>
+                    <button class="description-toggle" id="descriptionToggle" onclick="toggleDescription()" style="display: none;">Show more</button>
+                </div>
+
+                <!-- Download Section -->
+                <div class="download-section">
+                    <a id="videoBtn" class="download-option video" target="_blank">
+                        <span class="icon">🎬</span>
+                        <span>Download Video</span>
+                        <span class="format">MP4 Format</span>
+                    </a>
+                    <a id="audioBtn" class="download-option audio" target="_blank">
+                        <span class="icon">🎵</span>
+                        <span>Download Audio</span>
+                        <span class="format">MP3 Format</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Owner Footer -->
+        <footer class="owner-footer">
+            <div class="owner-tag">
+                <span>👑</span>
+                <span>Developed & Owned by XJUNIOR542</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ─── Generate Particles ───
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // ─── Scroll Progress ───
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+        });
+
+        // ─── Toast Notification ───
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = { success: '✅', error: '❌', info: 'ℹ️', warning: '⚠️' };
+            toast.innerHTML = `<span>${icons[type]}</span><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('hide');
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        // ─── Navigation ───
+        function goHome() {
+            window.location.href = 'page.html';
+        }
+
+        // ─── Format Numbers ───
+        function formatNumber(num) {
+            if (num >= 1000000) {
+                return (num / 1000000).toFixed(1) + 'M';
+            } else if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'K';
+            }
+            return num.toLocaleString();
+        }
+
+        // ─── Toggle Description ───
+        function toggleDescription() {
+            const desc = document.getElementById('descriptionText');
+            const toggle = document.getElementById('descriptionToggle');
+            desc.classList.toggle('expanded');
+            toggle.textContent = desc.classList.contains('expanded') ? 'Show less' : 'Show more';
+        }
+
+        // ─── Download Video ───
+        async function downloadVideo() {
+            const url = document.getElementById('urlInput').value.trim();
+            const downloadBtn = document.getElementById('downloadBtn');
+            const skeletonCard = document.getElementById('skeletonCard');
+            const resultCard = document.getElementById('resultCard');
+
+            if (!url) {
+                showToast('Please paste a YouTube URL', 'error');
+                return;
+            }
+
+            // Show loading state
+            downloadBtn.classList.add('loading');
+            skeletonCard.classList.add('visible');
+            resultCard.classList.remove('visible');
+
+            try {
+                const res = await fetch('/api/youtube', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url })
+                });
+
+                const data = await res.json();
+
+                if (!data.success) {
+                    showToast('Failed to fetch video', 'error');
+                    skeletonCard.classList.remove('visible');
+                    downloadBtn.classList.remove('loading');
+                    return;
+                }
+
+                // Update channel info
+                document.getElementById('channelName').textContent = data.channel?.name || 'Unknown Channel';
+                document.getElementById('channelHandle').textContent = data.channel?.username || '@channel';
+                document.getElementById('subscriberCount').textContent = `${data.stats?.subscribers || '0'} subscribers`;
+
+                // Update video info
+                document.getElementById('videoTitle').textContent = data.title || 'YouTube Video';
+                document.getElementById('videoQuality').textContent = data.video?.quality || 'HD';
+                document.getElementById('videoDuration').textContent = data.video?.duration || '00:00';
+                document.getElementById('fileSize').textContent = data.video?.fileSize || 'Unknown';
+
+                // Update description
+                const description = data.description || 'No description available';
+                document.getElementById('descriptionText').textContent = description;
+                document.getElementById('descriptionToggle').style.display = description.length > 150 ? 'block' : 'none';
+
+                // Update download buttons
+                document.getElementById('videoBtn').href = data.video?.downloadUrl || '#';
+                document.getElementById('audioBtn').href = data.audio?.downloadUrl || '#';
+
+                // Show result
+                skeletonCard.classList.remove('visible');
+                resultCard.classList.add('visible');
+                showToast('Video loaded successfully!', 'success');
+
+                // Smooth scroll to result
+                setTimeout(() => {
+                    resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 300);
+
+            } catch (error) {
+                showToast('Connection error. Please try again.', 'error');
+                skeletonCard.classList.remove('visible');
+            }
+
+            downloadBtn.classList.remove('loading');
+        }
+
+        // ─── Initialize ───
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            document.getElementById('urlInput').focus();
+        });
+
+        // ─── Enter Key Support ───
+        document.getElementById('urlInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') downloadVideo();
+        });
+    </script>
+</body>
+</html>

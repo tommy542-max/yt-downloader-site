@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Lucid Origin | DARKECLIPSE Ultra Elite - XJUNIOR542</title>
+    <link rel="stylesheet" href="shared-styles.css">
+    <style>
+        .page-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cyber-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 22px 28px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 10;
+        }
+
+        .cyber-header .back-btn {
+            position: absolute;
+            left: 20px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 20px;
+            color: white;
+            overflow: hidden;
+        }
+
+        .cyber-header .back-btn:hover {
+            background: rgba(99, 102, 241, 0.2);
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.4);
+            transform: translateX(-4px);
+        }
+
+        .cyber-header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: 1px;
+        }
+
+        .cyber-header h1 .icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5);
+            animation: iconPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5); }
+            50% { box-shadow: 0 12px 35px rgba(139, 92, 246, 0.7); }
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .input-section {
+            width: 100%;
+            max-width: 650px;
+            margin-bottom: 35px;
+        }
+
+        .prompt-input {
+            width: 100%;
+            padding: 22px;
+            border-radius: 22px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.35);
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .prompt-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .prompt-input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.35);
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .generate-btn {
+            margin-top: 18px;
+            width: 100%;
+            padding: 20px;
+            border-radius: 22px;
+            border: none;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .generate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .generate-btn:hover::before {
+            left: 100%;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 35px rgba(139, 92, 246, 0.7);
+        }
+
+        .generate-btn:active {
+            transform: scale(0.97);
+        }
+
+        .generate-btn.loading {
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .generate-btn .spinner {
+            display: none;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .generate-btn.loading .spinner {
+            display: block;
+        }
+
+        .generate-btn.loading .text {
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .result-card {
+            width: 100%;
+            max-width: 650px;
+            display: none;
+            overflow: hidden;
+        }
+
+        .result-card.visible {
+            display: block;
+            animation: cardSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes cardSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .generated-image {
+            width: 100%;
+            border-radius: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+            transition: transform 0.5s ease;
+        }
+
+        .generated-image:hover {
+            transform: scale(1.02);
+        }
+
+        .image-meta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 18px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--neon-green), #16a34a);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .download-btn:hover::before {
+            left: 100%;
+        }
+
+        .download-btn:hover {
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.65);
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        /* ─── Skeleton Loading ─── */
+        .skeleton-card {
+            width: 100%;
+            max-width: 650px;
+            display: none;
+        }
+
+        .skeleton-card.visible {
+            display: block;
+        }
+
+        .skeleton-image {
+            height: 450px;
+            border-radius: 24px;
+            margin-bottom: 22px;
+        }
+
+        .skeleton-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .skeleton-meta-item {
+            height: 42px;
+            border-radius: 25px;
+            width: 120px;
+        }
+
+        .skeleton-button {
+            height: 60px;
+            border-radius: 18px;
+        }
+
+        /* ─── Prompt Suggestions ─── */
+        .prompt-suggestions {
+            margin-top: 22px;
+        }
+
+        .suggestions-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .suggestions-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .suggestion-chip {
+            padding: 10px 16px;
+            border-radius: 20px;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .suggestion-chip:hover {
+            background: rgba(99, 102, 241, 0.22);
+            border-color: rgba(99, 102, 241, 0.45);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .owner-footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .owner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(168, 85, 247, 0.15));
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: ownerGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes ownerGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.5); }
+        }
+
+        @media (max-width: 600px) {
+            .cyber-header h1 {
+                font-size: 20px;
+            }
+
+            .cyber-header h1 .icon {
+                width: 38px;
+                height: 38px;
+                font-size: 18px;
+            }
+
+            .skeleton-image {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <div class="cyber-grid"></div>
+    <div class="particles-container" id="particles"></div>
+    <div class="noise-overlay"></div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="page-container">
+        <header class="cyber-header">
+            <button class="back-btn" onclick="goHome()">⬅</button>
+            <h1>
+                <span class="icon">🧠</span>
+                <span class="gradient-text">Lucid Origin</span>
+            </h1>
+        </header>
+
+        <main class="main-content">
+            <div class="input-section">
+                <textarea 
+                    id="promptInput" 
+                    class="prompt-input" 
+                    rows="4"
+                    placeholder="Describe your image... (e.g. A mystical castle floating in the sky)"
+                ></textarea>
+
+                <div class="prompt-suggestions">
+                    <div class="suggestions-label">Try these prompts:</div>
+                    <div class="suggestions-list">
+                        <div class="suggestion-chip" onclick="setPrompt('A crystal cave with bioluminescent crystals')">💎 Crystal Cave</div>
+                        <div class="suggestion-chip" onclick="setPrompt('A cyberpunk samurai warrior in neon lights')">⚔️ Cyber Samurai</div>
+                        <div class="suggestion-chip" onclick="setPrompt('A phoenix rising from flames')">🔥 Phoenix</div>
+                        <div class="suggestion-chip" onclick="setPrompt('An underwater city with glowing jellyfish')">🌊 Underwater City</div>
+                    </div>
+                </div>
+
+                <button class="generate-btn" id="generateBtn" onclick="generateLucid()">
+                    <span class="spinner"></span>
+                    <span class="text">🌟 Generate Image</span>
+                </button>
+            </div>
+
+            <!-- Skeleton Loading -->
+            <div class="skeleton-card glass-card" id="skeletonCard">
+                <div class="skeleton skeleton-image"></div>
+                <div class="skeleton-meta">
+                    <div class="skeleton skeleton-meta-item"></div>
+                    <div class="skeleton skeleton-meta-item"></div>
+                </div>
+                <div class="skeleton skeleton-button"></div>
+            </div>
+
+            <div class="result-card glass-card" id="resultCard">
+                <img id="generatedImage" class="generated-image" src="" alt="Generated Image">
+                <div class="image-meta">
+                    <div class="meta-item">
+                        <span>🧠</span>
+                        <span>Lucid Origin</span>
+                    </div>
+                    <div class="meta-item">
+                        <span>✨</span>
+                        <span id="modelMeta">AI Generated</span>
+                    </div>
+                </div>
+                <a id="downloadImage" class="download-btn" target="_blank">
+                    <span>⬇️</span>
+                    <span>Download Image</span>
+                </a>
+            </div>
+        </main>
+
+        <footer class="owner-footer">
+            <div class="owner-tag">
+                <span>👑</span>
+                <span>Developed & Owned by XJUNIOR542</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+        });
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = { success: '✅', error: '❌', info: 'ℹ️', warning: '⚠️' };
+            toast.innerHTML = `<span>${icons[type]}</span><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('hide');
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        function goHome() {
+            window.location.href = 'page.html';
+        }
+
+        function setPrompt(text) {
+            document.getElementById('promptInput').value = text;
+            document.getElementById('promptInput').focus();
+        }
+
+        async function generateLucid() {
+            const prompt = document.getElementById('promptInput').value.trim();
+            const btn = document.getElementById('generateBtn');
+            const skeletonCard = document.getElementById('skeletonCard');
+            const resultCard = document.getElementById('resultCard');
+
+            if (!prompt) {
+                showToast('Please enter a prompt', 'error');
+                return;
+            }
+
+            btn.classList.add('loading');
+            skeletonCard.classList.add('visible');
+            resultCard.classList.remove('visible');
+
+            try {
+                const res = await fetch('/api/lucid', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt })
+                });
+
+                const data = await res.json();
+
+                if (!data.status || !data.data?.image) {
+                    showToast('Generation failed', 'error');
+                    skeletonCard.classList.remove('visible');
+                    btn.classList.remove('loading');
+                    return;
+                }
+
+                const imageUrl = data.data.image;
+
+                document.getElementById('generatedImage').src = imageUrl;
+                document.getElementById('downloadImage').href = imageUrl;
+                document.getElementById('modelMeta').innerText = `Model: ${data.model || 'Lucid Origin'}`;
+
+                skeletonCard.classList.remove('visible');
+                resultCard.classList.add('visible');
+                showToast('Image generated successfully!', 'success');
+
+                setTimeout(() => {
+                    resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 300);
+
+            } catch (err) {
+                showToast('Server error. Please try again.', 'error');
+                skeletonCard.classList.remove('visible');
+            }
+
+            btn.classList.remove('loading');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            document.getElementById('promptInput').focus();
+        });
+
+        document.getElementById('promptInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                generateLucid();
+            }
+        });
+    </script>
+</body>
+</html>

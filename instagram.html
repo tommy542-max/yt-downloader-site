@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📸 Instagram Downloader | DARKECLIPSE Ultra Elite - XJUNIOR542</title>
+    <link rel="stylesheet" href="shared-styles.css">
+    <style>
+        /* ─── Instagram Page Styles ─── */
+        .page-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cyber-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 22px 28px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 10;
+        }
+
+        .cyber-header .back-btn {
+            position: absolute;
+            left: 20px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 20px;
+            color: white;
+            overflow: hidden;
+        }
+
+        .cyber-header .back-btn:hover {
+            background: linear-gradient(135deg, rgba(240, 148, 51, 0.2), rgba(188, 24, 136, 0.2));
+            box-shadow: 0 0 25px rgba(220, 39, 67, 0.4);
+            transform: translateX(-4px);
+        }
+
+        .cyber-header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: 1px;
+        }
+
+        .cyber-header h1 .icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 8px 25px rgba(220, 39, 67, 0.4);
+            animation: iconPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { box-shadow: 0 8px 25px rgba(220, 39, 67, 0.4); }
+            50% { box-shadow: 0 12px 35px rgba(220, 39, 67, 0.6); }
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .input-section {
+            width: 100%;
+            max-width: 650px;
+            margin-bottom: 35px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .url-input {
+            width: 100%;
+            padding: 20px 28px;
+            padding-left: 60px;
+            border-radius: 22px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.35);
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .url-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .url-input:focus {
+            border-color: #dc2743;
+            box-shadow: 0 0 30px rgba(220, 39, 67, 0.35);
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 22px;
+            opacity: 0.6;
+        }
+
+        .download-btn-main {
+            width: 100%;
+            padding: 20px;
+            border-radius: 22px;
+            border: none;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: white;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 6px 25px rgba(220, 39, 67, 0.45);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .download-btn-main:hover::before {
+            left: 100%;
+        }
+
+        .download-btn-main:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 35px rgba(220, 39, 67, 0.65);
+        }
+
+        .download-btn-main:active {
+            transform: scale(0.97);
+        }
+
+        .download-btn-main.loading {
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .download-btn-main .spinner {
+            display: none;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .download-btn-main.loading .spinner {
+            display: block;
+        }
+
+        .download-btn-main.loading .text {
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ─── Result Card ─── */
+        .result-card {
+            width: 100%;
+            max-width: 650px;
+            display: none;
+            overflow: hidden;
+        }
+
+        .result-card.visible {
+            display: block;
+            animation: cardSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes cardSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ─── Media Carousel ─── */
+        .media-carousel {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .media-container {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .media-item {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .media-item video,
+        .media-item img {
+            width: 100%;
+            display: block;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            z-index: 5;
+        }
+
+        .carousel-nav:hover {
+            background: rgba(220, 39, 67, 0.9);
+            box-shadow: 0 0 25px rgba(220, 39, 67, 0.6);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-nav.prev {
+            left: 18px;
+        }
+
+        .carousel-nav.next {
+            right: 18px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 5;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: #dc2743;
+            box-shadow: 0 0 15px rgba(220, 39, 67, 0.9);
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        .media-counter {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            padding: 10px 18px;
+            border-radius: 25px;
+            background: rgba(0, 0, 0, 0.7);
+            font-size: 14px;
+            font-weight: 700;
+            z-index: 5;
+        }
+
+        /* ─── Post Info ─── */
+        .post-info {
+            padding: 8px;
+        }
+
+        .author-section {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .author-avatar {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            padding: 3px;
+            flex-shrink: 0;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--bg-dark);
+        }
+
+        .author-avatar .fallback {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .author-details {
+            flex: 1;
+        }
+
+        .author-name {
+            font-size: 19px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .author-handle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .post-stats {
+            display: flex;
+            gap: 25px;
+        }
+
+        .post-stat {
+            text-align: center;
+        }
+
+        .post-stat .value {
+            font-size: 20px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .post-stat .label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ─── Caption ─── */
+        .caption-section {
+            margin-bottom: 28px;
+        }
+
+        .caption-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .caption-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.9);
+            max-height: 110px;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .caption-text.expanded {
+            max-height: none;
+        }
+
+        .caption-toggle {
+            margin-top: 12px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            background: rgba(220, 39, 67, 0.2);
+            border: 1px solid rgba(220, 39, 67, 0.35);
+            color: #ff6b8a;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .caption-toggle:hover {
+            background: rgba(220, 39, 67, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ─── Download Section ─── */
+        .download-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .download-btn-instagram {
+            padding: 18px;
+            border-radius: 18px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            font-weight: 800;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--neon-green), #16a34a);
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn-instagram::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .download-btn-instagram:hover::before {
+            left: 100%;
+        }
+
+        .download-btn-instagram:hover {
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.65);
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        /* ─── Skeleton Loading ─── */
+        .skeleton-card {
+            width: 100%;
+            max-width: 650px;
+            display: none;
+        }
+
+        .skeleton-card.visible {
+            display: block;
+        }
+
+        .skeleton-media {
+            height: 420px;
+            border-radius: 24px;
+            margin-bottom: 25px;
+        }
+
+        .skeleton-author {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .skeleton-avatar {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+        }
+
+        .skeleton-info {
+            flex: 1;
+        }
+
+        .skeleton-line {
+            height: 18px;
+            border-radius: 9px;
+            margin-bottom: 12px;
+        }
+
+        .skeleton-line.short {
+            width: 60%;
+        }
+
+        .skeleton-caption {
+            height: 90px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .skeleton-button {
+            height: 60px;
+            border-radius: 18px;
+        }
+
+        /* ─── Owner Footer ─── */
+        .owner-footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .owner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, rgba(240, 148, 51, 0.15), rgba(188, 24, 136, 0.15));
+            border: 1px solid rgba(220, 39, 67, 0.35);
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: ownerGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes ownerGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(220, 39, 67, 0.25); }
+            50% { box-shadow: 0 0 40px rgba(220, 39, 67, 0.45), 0 0 60px rgba(188, 24, 136, 0.25); }
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 600px) {
+            .author-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .post-stats {
+                justify-content: center;
+            }
+
+            .carousel-nav {
+                width: 42px;
+                height: 42px;
+                font-size: 16px;
+            }
+
+            .cyber-header h1 {
+                font-size: 20px;
+            }
+
+            .cyber-header h1 .icon {
+                width: 38px;
+                height: 38px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Cyber Grid Background -->
+    <div class="cyber-grid"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Noise Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="page-container">
+        <!-- Header -->
+        <header class="cyber-header">
+            <button class="back-btn" onclick="goHome()">⬅</button>
+            <h1>
+                <span class="icon">📸</span>
+                <span class="gradient-text">Instagram Downloader</span>
+            </h1>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <span class="input-icon">🔗</span>
+                    <input 
+                        type="text" 
+                        class="url-input" 
+                        id="urlInput" 
+                        placeholder="Paste Instagram Reel/Post URL..."
+                    >
+                </div>
+                <button class="download-btn-main" id="downloadBtn" onclick="downloadMedia()">
+                    <span class="spinner"></span>
+                    <span class="text">📥 Download Media</span>
+                </button>
+            </div>
+
+            <!-- Skeleton Loading -->
+            <div class="skeleton-card glass-card" id="skeletonCard">
+                <div class="skeleton skeleton-media"></div>
+                <div class="skeleton-author">
+                    <div class="skeleton skeleton-avatar"></div>
+                    <div class="skeleton-info">
+                        <div class="skeleton skeleton-line"></div>
+                        <div class="skeleton skeleton-line short"></div>
+                    </div>
+                </div>
+                <div class="skeleton skeleton-caption"></div>
+                <div class="skeleton skeleton-button"></div>
+            </div>
+
+            <!-- Result Card -->
+            <div class="result-card glass-card" id="resultCard">
+                <!-- Media Carousel -->
+                <div class="media-carousel" id="mediaCarousel">
+                    <div class="media-container" id="mediaContainer">
+                        <!-- Media items will be inserted here -->
+                    </div>
+                    <button class="carousel-nav prev" onclick="prevSlide()">‹</button>
+                    <button class="carousel-nav next" onclick="nextSlide()">›</button>
+                    <div class="carousel-dots" id="carouselDots"></div>
+                    <div class="media-counter" id="mediaCounter">1 / 1</div>
+                </div>
+
+                <!-- Post Info -->
+                <div class="post-info">
+                    <div class="author-section">
+                        <div class="author-avatar">
+                            <div class="fallback">👤</div>
+                        </div>
+                        <div class="author-details">
+                            <div class="author-name" id="authorName">@username</div>
+                            <div class="author-handle">Instagram User</div>
+                        </div>
+                        <div class="post-stats">
+                            <div class="post-stat">
+                                <div class="value" id="likesCount">0</div>
+                                <div class="label">Likes</div>
+                            </div>
+                            <div class="post-stat">
+                                <div class="value" id="commentsCount">0</div>
+                                <div class="label">Comments</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="caption-section">
+                        <div class="caption-label">Caption</div>
+                        <div class="caption-text" id="captionText">No caption available</div>
+                        <button class="caption-toggle" id="captionToggle" onclick="toggleCaption()" style="display: none;">Show more</button>
+                    </div>
+
+                    <div class="download-section">
+                        <a id="downloadBtnResult" class="download-btn-instagram" target="_blank">
+                            <span>⬇️</span>
+                            <span>Download Media</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Owner Footer -->
+        <footer class="owner-footer">
+            <div class="owner-tag">
+                <span>👑</span>
+                <span>Developed & Owned by XJUNIOR542</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ─── Generate Particles ───
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // ─── Scroll Progress ───
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+        });
+
+        // ─── Toast Notification ───
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = { success: '✅', error: '❌', info: 'ℹ️', warning: '⚠️' };
+            toast.innerHTML = `<span>${icons[type]}</span><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('hide');
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        // ─── Navigation ───
+        function goHome() {
+            window.location.href = 'page.html';
+        }
+
+        // ─── Format Numbers ───
+        function formatNumber(num) {
+            if (num >= 1000000) {
+                return (num / 1000000).toFixed(1) + 'M';
+            } else if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'K';
+            }
+            return num.toLocaleString();
+        }
+
+        // ─── Carousel Functions ───
+        let currentSlide = 0;
+        let totalSlides = 1;
+
+        function updateCarousel() {
+            const container = document.getElementById('mediaContainer');
+            container.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update dots
+            document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+            
+            // Update counter
+            document.getElementById('mediaCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        // ─── Caption Toggle ───
+        function toggleCaption() {
+            const caption = document.getElementById('captionText');
+            const toggle = document.getElementById('captionToggle');
+            caption.classList.toggle('expanded');
+            toggle.textContent = caption.classList.contains('expanded') ? 'Show less' : 'Show more';
+        }
+
+        // ─── Download Media ───
+        async function downloadMedia() {
+            const url = document.getElementById('urlInput').value.trim();
+            const downloadBtn = document.getElementById('downloadBtn');
+            const skeletonCard = document.getElementById('skeletonCard');
+            const resultCard = document.getElementById('resultCard');
+
+            if (!url) {
+                showToast('Please paste an Instagram URL', 'error');
+                return;
+            }
+
+            // Show loading state
+            downloadBtn.classList.add('loading');
+            skeletonCard.classList.add('visible');
+            resultCard.classList.remove('visible');
+
+            try {
+                const res = await fetch('/api/instagram', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url })
+                });
+
+                const data = await res.json();
+
+                if (!data.status || !data.data) {
+                    showToast('Failed to fetch media', 'error');
+                    skeletonCard.classList.remove('visible');
+                    downloadBtn.classList.remove('loading');
+                    return;
+                }
+
+                const media = data.data;
+
+                // Update author info
+                document.getElementById('authorName').textContent = `@${media.username || 'unknown'}`;
+                document.getElementById('likesCount').textContent = formatNumber(media.like || 0);
+                document.getElementById('commentsCount').textContent = formatNumber(media.comment || 0);
+
+                // Update caption
+                const caption = media.caption || 'No caption available';
+                document.getElementById('captionText').textContent = caption;
+                document.getElementById('captionToggle').style.display = caption.length > 150 ? 'block' : 'none';
+
+                // Update media carousel
+                const mediaContainer = document.getElementById('mediaContainer');
+                const carouselDots = document.getElementById('carouselDots');
+                mediaContainer.innerHTML = '';
+                carouselDots.innerHTML = '';
+
+                const mediaUrls = media.url || [media.video_url || media.image_url];
+                totalSlides = mediaUrls.length;
+                currentSlide = 0;
+
+                mediaUrls.forEach((mediaUrl, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'media-item';
+                    
+                    if (mediaUrl.includes('.mp4') || mediaUrl.includes('video')) {
+                        item.innerHTML = `<video controls src="${mediaUrl}"></video>`;
+                    } else {
+                        item.innerHTML = `<img src="${mediaUrl}" alt="Media ${index + 1}">`;
+                    }
+                    
+                    mediaContainer.appendChild(item);
+
+                    // Create dot
+                    const dot = document.createElement('div');
+                    dot.className = `carousel-dot ${index === 0 ? 'active' : ''}`;
+                    dot.onclick = () => goToSlide(index);
+                    carouselDots.appendChild(dot);
+                });
+
+                // Update download button
+                document.getElementById('downloadBtnResult').href = mediaUrls[0];
+
+                // Show/hide carousel nav based on slide count
+                const prevBtn = document.querySelector('.carousel-nav.prev');
+                const nextBtn = document.querySelector('.carousel-nav.next');
+                prevBtn.style.display = totalSlides > 1 ? 'flex' : 'none';
+                nextBtn.style.display = totalSlides > 1 ? 'flex' : 'none';
+
+                // Show result
+                skeletonCard.classList.remove('visible');
+                resultCard.classList.add('visible');
+                showToast('Media loaded successfully!', 'success');
+
+                // Smooth scroll to result
+                setTimeout(() => {
+                    resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 300);
+
+            } catch (error) {
+                showToast('Connection error. Please try again.', 'error');
+                skeletonCard.classList.remove('visible');
+            }
+
+            downloadBtn.classList.remove('loading');
+        }
+
+        // ─── Initialize ───
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            document.getElementById('urlInput').focus();
+        });
+
+        // ─── Enter Key Support ───
+        document.getElementById('urlInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') downloadMedia();
+        });
+    </script>
+</body>
+</html>
